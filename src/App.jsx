@@ -2,9 +2,30 @@ import './App.css'
 import { content } from './content'
 import Waitlist from './components/Waitlist'
 
+function Snowfall() {
+  return (
+    <div className="snowfall" aria-hidden="true">
+      {Array.from({ length: 48 }, (_, index) => (
+        <span
+          key={index}
+          style={{
+            '--left': `${(index * 37 + 11) % 100}%`,
+            '--size': `${4 + (index % 4) * 2}px`,
+            '--duration': `${8 + (index % 7) * 1.15}s`,
+            '--delay': `${-((index * 0.73) % 12)}s`,
+            '--drift': `${-28 + (index % 9) * 7}px`,
+            '--opacity': `${0.45 + (index % 5) * 0.1}`,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
 function App() {
   return (
     <>
+      <Snowfall />
       <header className="site-header">
         <div className="header-inner">
           <a className="brand" href="#home" aria-label={content.header.brand}>
