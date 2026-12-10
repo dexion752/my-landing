@@ -1,120 +1,127 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
+import { content } from './content'
+import Waitlist from './components/Waitlist'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+      <header className="site-header">
+        <div className="header-inner">
+          <a className="brand" href="#home" aria-label={content.header.brand}>
+            {content.header.brand}
+          </a>
+          <nav className="nav" aria-label={content.header.navLabel}>
+            {content.header.links.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
+          </nav>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
+      <main>
+        <section className="hero-section" id="home">
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <p className="eyebrow">{content.hero.eyebrow}</p>
+              <h1>{content.hero.title}</h1>
+              <p className="hero-description">{content.hero.description}</p>
+              <a className="primary-button" href={content.hero.ctaHref}>
+                {content.hero.cta}
+              </a>
+            </div>
+            <div className="hero-visual" aria-hidden="true">
+              <div className="bowl bowl-back"></div>
+              <div className="bowl bowl-front">
+                <span></span>
+              </div>
+              <div className="leaf leaf-one"></div>
+              <div className="leaf leaf-two"></div>
+            </div>
+          </div>
+        </section>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <section className="section section-soft" id="problems">
+          <div className="section-inner">
+            <div className="section-heading">
+              <h2>{content.problems.title}</h2>
+              <p>{content.problems.description}</p>
+            </div>
+            <div className="card-grid problem-grid">
+              {content.problems.cards.map((card) => (
+                <article className="card problem-card" key={card.title}>
+                  <span className="card-icon">{card.icon}</span>
+                  <h3>{card.title}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+        <section className="section" id="how-it-works">
+          <div className="section-inner">
+            <div className="section-heading">
+              <h2>{content.howItWorks.title}</h2>
+              <p>{content.howItWorks.description}</p>
+            </div>
+            <div className="card-grid">
+              {content.howItWorks.cards.map((card) => (
+                <article className="card feature-card" key={card.title}>
+                  <span className="feature-number">{card.icon}</span>
+                  <h3>{card.title}</h3>
+                  <p>{card.description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section faq-section" id="faq">
+          <div className="section-inner">
+            <div className="section-heading">
+              <h2>{content.faq.title}</h2>
+              <p>{content.faq.description}</p>
+            </div>
+            <div className="faq-list">
+              {content.faq.items.map((item) => (
+                <details className="faq-item" key={item.question}>
+                  <summary>{item.question}</summary>
+                  <p>{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section section-warm" id="benefits">
+          <div className="section-inner">
+            <div className="section-heading">
+              <h2>{content.benefits.title}</h2>
+              <p>{content.benefits.description}</p>
+            </div>
+            <div className="benefit-list">
+              {content.benefits.cards.map((card) => (
+                <article className="benefit-item" key={card.title}>
+                  <span>{card.icon}</span>
+                  <h3>{card.title}</h3>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="waitlist-section" id="waitlist">
+          <Waitlist />
+        </section>
+      </main>
+
+      <footer>
+        <div className="footer-inner">
+          <strong>{content.footer.brand}</strong>
+          <span>{content.footer.copy}</span>
+        </div>
+      </footer>
     </>
   )
 }
