@@ -1,6 +1,6 @@
 export const content = {
   header: {
-    brand: '한끼반찬',
+    brand: '꽉찬 한끼반찬',
     navLabel: '페이지 섹션',
     links: [
       { label: '한끼반찬', href: '#home' },
